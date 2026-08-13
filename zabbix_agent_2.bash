@@ -98,7 +98,7 @@ agent_install_rocky_linux_9(){
 agent_install_rocky_linux_8(){
         echo "Agent Installation for ${ID}"
         cd $HOME
-        dnf localinstall https://repo.zabbix.com/zabbix/7.4/release/rocky/8/noarch/zabbix-release-latest-7.4.el8.noarch.rpm
+        dnf localinstall -y https://repo.zabbix.com/zabbix/7.4/release/rocky/8/noarch/zabbix-release-latest-7.4.el8.noarch.rpm
         dnf install -y zabbix-agent2
 }
 
