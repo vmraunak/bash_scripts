@@ -2,9 +2,11 @@
 
 set -euo pipefail
 
-# Capture arguments passed to the script 
+CONFIG_FILE="/etc/zabbix/zabbix_agent2.conf"
+
+# Capture positional arguments
 ZABBIX_IP="${1:-}"
-HOST_NAME=""${2:-}""
+HOST_NAME="${2:-}"
 
 validate_inputs() {
     if [[ -z "$ZABBIX_IP" || -z "$HOST_NAME" ]]; then
@@ -14,9 +16,6 @@ validate_inputs() {
         exit 1
     fi
 }
-
-
-CONFIG_FILE="/etc/zabbix/zabbix_agent2.conf"
 
 root_user_check() {
     if [[ $EUID -ne 0 ]]; then
@@ -44,20 +43,10 @@ zabbix_check() {
     fi
 }
 
-prompt_user_input() {
-    read -rp "Enter Central Zabbix Server IP/Hostname: " ZABBIX_IP
-    read -rp "Enter Hostname for this node: " HOST_NAME
-
-    if [[ -z "$ZABBIX_IP" || -z "$HOST_NAME" ]]; then
-        echo "Error: Both Server IP and Hostname are required." >&2
-        exit 1
-    fi
-}
-
 agent_install_alma_linux_10() {
     echo "Installing Zabbix Agent 2 on Enterprise Linux 10 (${ID})..."
     dnf localinstall -y https://repo.zabbix.com/zabbix/7.0/rhel/10/x86_64/zabbix-release-latest-7.0.el10.noarch.rpm || true
-    dnf install -y zabbix-agent2 zabbix-agent2-plugin-*
+    dnf install -y zabbix-agent2
 }
 
 agent_install_rocky_linux_9() {
@@ -135,10 +124,10 @@ zabbix_config_add() {
         exit 1
     fi
 
-    # Replace both commented (# Server=...) and uncommented (Server=...) lines
-    sed -i "s/^[# ]*Server=.*/Server=${ZABBIX_IP}/" "$CONFIG_FILE"
-    sed -i "s/^[# ]*ServerActive=.*/ServerActive=${ZABBIX_IP}/" "$CONFIG_FILE"
-    sed -i "s/^[# ]*Hostname=.*/Hostname=${HOST_NAME}/" "$CONFIG_FILE"
+    # Replace ONLY active, uncommented lines to prevent duplicate entries
+    sed -i "s/^Server=.*/Server=${ZABBIX_IP}/" "$CONFIG_FILE"
+    sed -i "s/^ServerActive=.*/ServerActive=${ZABBIX_IP}/" "$CONFIG_FILE"
+    sed -i "s/^Hostname=.*/Hostname=${HOST_NAME}/" "$CONFIG_FILE"
 
     echo "Configuration updated successfully in $CONFIG_FILE."
 }
