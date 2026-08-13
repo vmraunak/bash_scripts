@@ -132,7 +132,8 @@ zabbix_config_add() {
 start_and_enable_service() {
     echo "Enabling and starting Zabbix Agent 2 service..."
     systemctl daemon-reload
-    systemctl enable --now zabbix-agent2
+    systemctl start zabbix-agent2
+    systemctl enable zabbix-agent2
     systemctl status zabbix-agent2 --no-pager
 }
 
