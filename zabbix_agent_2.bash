@@ -49,13 +49,13 @@ agent_install_alma_linux_10() {
 agent_install_rocky_linux_9() {
     echo "Installing Zabbix Agent 2 on Enterprise Linux 9 (${ID})..."
     dnf localinstall -y https://repo.zabbix.com/zabbix/7.0/rhel/9/x86_64/zabbix-release-latest-7.0.el9.noarch.rpm
-    dnf install -y zabbix-agent2 zabbix-agent2-plugin-*
+    dnf install -y zabbix-agent2
 }
 
 agent_install_rocky_linux_8() {
     echo "Installing Zabbix Agent 2 on Enterprise Linux 8 (${ID})..."
     dnf localinstall -y https://repo.zabbix.com/zabbix/7.0/rhel/8/x86_64/zabbix-release-latest-7.0.el8.noarch.rpm
-    dnf install -y zabbix-agent2 zabbix-agent2-plugin-*
+    dnf install -y zabbix-agent2
 }
 
 agent_install_ubuntu_22_04() {
@@ -63,7 +63,7 @@ agent_install_ubuntu_22_04() {
     wget -q https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.0+ubuntu22.04_all.deb -O /tmp/zabbix-release.deb
     dpkg -i /tmp/zabbix-release.deb
     apt-get update -qq
-    apt-get install -y zabbix-agent2 zabbix-agent2-plugin-*
+    apt-get install -y zabbix-agent2
     rm -f /tmp/zabbix-release.deb
 }
 
@@ -72,7 +72,7 @@ agent_install_ubuntu_24_04() {
     wget -q https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.0+ubuntu24.04_all.deb -O /tmp/zabbix-release.deb
     dpkg -i /tmp/zabbix-release.deb
     apt-get update -qq
-    apt-get install -y zabbix-agent2 zabbix-agent2-plugin-*
+    apt-get install -y zabbix-agent2
     rm -f /tmp/zabbix-release.deb
 }
 
