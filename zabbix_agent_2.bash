@@ -2,6 +2,20 @@
 
 set -euo pipefail
 
+# Capture arguments passed to the script 
+ZABBIX_IP="${1:-}"
+HOST_NAME=""${2:-}""
+
+validate_inputs() {
+    if [[ -z "$ZABBIX_IP" || -z "$HOST_NAME" ]]; then
+        echo "Error: Missing required arguments." >&2
+        echo "Usage: $0 <ZABBIX_SERVER_IP> <NODE_HOSTNAME>" >&2
+        echo "Example: $0 192.168.1.50 node-server-01" >&2
+        exit 1
+    fi
+}
+
+
 CONFIG_FILE="/etc/zabbix/zabbix_agent2.conf"
 
 root_user_check() {
@@ -140,7 +154,7 @@ start_and_enable_service() {
 main() {
     root_user_check
     zabbix_check
-    prompt_user_input
+    validate_inputs
     agent_install
     zabbix_config_add
     start_and_enable_service
