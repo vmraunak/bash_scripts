@@ -29,7 +29,7 @@ fi
 ARCHIVE="${dir}/node_exporter-1.13.1.linux-amd64.tar.gz"
 EXTRACTED_DIR="${dir}/node_exporter-1.13.1.linux-amd64"
 
-# Download Prometheus
+# Download Node Exporter
 
 cd "$dir"
 /usr/bin/wget https://github.com/prometheus/node_exporter/releases/download/v1.13.1/node_exporter-1.13.1.linux-amd64.tar.gz
@@ -61,7 +61,7 @@ fi
 chown -R root:${USERNAME} ${dir}/node_exporter
 chmod -R 770 ${dir}/node_exporter
 
-# Creating service file for prometheus
+# Creating service file for Node Exporter
 
 cat > /etc/systemd/system/node_exporter.service <<EOF
 [Unit]
